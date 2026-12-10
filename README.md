@@ -1,6 +1,12 @@
-# FitCoach Study – Sportedző Tanulóalkalmazás (PWA)
+<p align="center">
+  <img src="app/public/icons/og-card.png" alt="FitCoach Study – Sportedző Tanulóapp" width="680" />
+</p>
 
-Interaktív, **100%-ban offline-first** progresszív webalkalmazás (PWA) a **Fitness Company sportedző tanfolyam** teljes tananyagához, **Angular 22 (Standalone, Signals, Zoneless)** és **Tailwind CSS v4** alapokon.
+# FitCoach Study – Sportedző Tanulóapp (PWA)
+
+🔗 **Élő alkalmazás:** https://samuelintheforest.github.io/fitcoach-study-app/
+
+Interaktív, **100%-ban offline-first** progresszív webalkalmazás (PWA) a **Fitness Company sportedző tanfolyam** teljes tananyagához, **Angular 22 (Standalone, Signals, Zoneless)**, **Tailwind CSS v4** és **Three.js (Anatomia 3D · 80 vizsgaképlet)** alapokon.
 
 ## Tudásbázis (mind a 10 forrás PDF-ből összeállítva)
 
