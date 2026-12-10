@@ -23,6 +23,7 @@
     font-size: calc(16px * var(--font-scale));
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
   }
 
   html[data-font-size='sm'] {
@@ -39,7 +40,7 @@
 
   body {
     min-height: 100dvh;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   :focus-visible {
@@ -67,6 +68,10 @@
   padding: 0 2px;
   border-radius: 3px;
   cursor: pointer;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
   transition:
     background-color 150ms ease,
     color 150ms ease;
@@ -90,11 +95,16 @@
 /* 3D Flashcard Flip */
 .perspective-1200 {
   perspective: 1200px;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .flip-card-inner {
   position: relative;
   width: 100%;
+  max-width: 100%;
+  grid-template-columns: minmax(0, 1fr);
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   transform-style: preserve-3d;
 }
@@ -104,6 +114,9 @@
 }
 
 .flip-card-face {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }

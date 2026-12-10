@@ -50,15 +50,15 @@ function shuffle<T>(items: T[]): T[] {
   imports: [IconComponent, ProgressBarComponent, RichTextComponent, LatinTooltipComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="max-w-3xl mx-auto space-y-5">
+    <div class="w-full max-w-3xl mx-auto min-w-0 space-y-4 sm:space-y-5">
       <!-- Lean Header + Mode Switch -->
-      <header class="flex items-center justify-between gap-3">
+      <header class="flex flex-wrap items-center justify-between gap-2.5">
         <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           {{ activeTab() === 'cards' ? 'Zsebkártyák' : 'Vizsgateszt' }}
         </h1>
 
         <div
-          class="inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1"
+          class="inline-flex shrink-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-1"
           role="tablist"
         >
           <button
@@ -66,7 +66,7 @@ function shuffle<T>(items: T[]): T[] {
             role="tab"
             [attr.aria-selected]="activeTab() === 'cards'"
             (click)="activeTab.set('cards')"
-            class="rounded-lg px-3.5 py-1.5 text-xs font-bold transition min-h-[36px]"
+            class="rounded-lg px-3 py-1.5 text-xs font-bold transition min-h-[36px]"
             [class]="
               activeTab() === 'cards'
                 ? 'bg-sky-800 text-white'
@@ -80,7 +80,7 @@ function shuffle<T>(items: T[]): T[] {
             role="tab"
             [attr.aria-selected]="activeTab() === 'quiz'"
             (click)="activeTab.set('quiz')"
-            class="rounded-lg px-3.5 py-1.5 text-xs font-bold transition min-h-[36px]"
+            class="rounded-lg px-3 py-1.5 text-xs font-bold transition min-h-[36px]"
             [class]="
               activeTab() === 'quiz'
                 ? 'bg-sky-800 text-white'
@@ -95,7 +95,7 @@ function shuffle<T>(items: T[]): T[] {
       <!-- ================= TAB 1: FLASHCARDS ================= -->
       @if (activeTab() === 'cards') {
         <!-- Single Compact Filter Bar -->
-        <section class="flex flex-wrap items-center gap-2">
+        <section class="flex flex-wrap items-center gap-2 min-w-0">
           <button
             type="button"
             (click)="startMode('daily')"
@@ -125,11 +125,13 @@ function shuffle<T>(items: T[]): T[] {
             [value]="deckMode() === 'subject' ? selectedSubject() : 'all'"
             (change)="onSubjectSelect($event)"
             aria-label="Tantárgy választása"
-            class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 min-h-[36px]"
+            class="w-full sm:w-auto max-w-full min-w-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 min-h-[38px]"
           >
-            <option value="all">Összes tantárgy ({{ totalFlashcards }})</option>
+            <option value="all" [selected]="deckMode() !== 'subject'">Összes tantárgy ({{ totalFlashcards }})</option>
             @for (m of modules; track m.id) {
-              <option [value]="m.id">{{ m.shortTitle }} ({{ subjectCardCount(m.id) }})</option>
+              <option [value]="m.id" [selected]="deckMode() === 'subject' && selectedSubject() === m.id">
+                {{ m.shortTitle }} ({{ subjectCardCount(m.id) }})
+              </option>
             }
           </select>
 
@@ -138,7 +140,7 @@ function shuffle<T>(items: T[]): T[] {
               [value]="selectedTopic()"
               (change)="onTopicChange($event)"
               aria-label="Témakör szűrése"
-              class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 min-h-[36px] max-w-[200px]"
+              class="w-full sm:w-auto max-w-full sm:max-w-[220px] min-w-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 min-h-[38px]"
             >
               <option value="">Minden téma</option>
               @for (t of availableTopics(); track t) {
@@ -232,12 +234,12 @@ function shuffle<T>(items: T[]): T[] {
             />
 
             <div
-              class="perspective-1200 select-none"
+              class="perspective-1200 w-full max-w-full select-none"
               (touchstart)="onTouchStart($event)"
               (touchend)="onTouchEnd($event)"
             >
               <div
-                class="flip-card-inner grid cursor-pointer"
+                class="flip-card-inner grid grid-cols-1 w-full max-w-full cursor-pointer"
                 [class.is-flipped]="isFlipped()"
                 (click)="toggleFlip()"
                 role="button"
@@ -246,18 +248,18 @@ function shuffle<T>(items: T[]): T[] {
               >
                 <!-- FRONT -->
                 <div
-                  class="flip-card-face col-start-1 row-start-1 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-6 sm:p-10 min-h-[280px] sm:min-h-[320px] flex flex-col justify-between"
+                  class="flip-card-face col-start-1 row-start-1 w-full min-w-0 overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm p-4 sm:p-9 min-h-[250px] sm:min-h-[320px] flex flex-col justify-between gap-4"
                   [class.invisible]="isFlipped()"
                 >
-                  <div class="flex items-center justify-between gap-2 text-xs">
-                    <span class="rounded-full px-2.5 py-1 font-bold" [class]="moduleBadge(card.subjectId)">
+                  <div class="flex items-center justify-between gap-2 text-xs min-w-0">
+                    <span class="shrink-0 rounded-full px-2.5 py-1 font-bold" [class]="moduleBadge(card.subjectId)">
                       {{ moduleShort(card.subjectId) }}
                     </span>
-                    <span class="text-slate-400 truncate">{{ card.topic }}</span>
+                    <span class="min-w-0 text-slate-400 truncate">{{ card.topic }}</span>
                   </div>
 
-                  <div class="py-8 text-center">
-                    <h2 class="text-xl sm:text-2xl font-extrabold leading-snug text-slate-900 dark:text-white">
+                  <div class="py-4 sm:py-8 text-center min-w-0">
+                    <h2 class="text-lg sm:text-2xl font-extrabold leading-snug text-slate-900 dark:text-white break-words [overflow-wrap:anywhere]">
                       <app-rich-text [text]="card.question" (latinSelect)="selectedLatinTerm.set($event)" />
                     </h2>
                   </div>
@@ -269,20 +271,20 @@ function shuffle<T>(items: T[]): T[] {
 
                 <!-- BACK -->
                 <div
-                  class="flip-card-face flip-card-back col-start-1 row-start-1 rounded-3xl border-2 border-teal-500/40 dark:border-teal-600/50 bg-white dark:bg-slate-900 shadow-md p-6 sm:p-8 flex flex-col justify-between"
+                  class="flip-card-face flip-card-back col-start-1 row-start-1 w-full min-w-0 overflow-hidden rounded-3xl border-2 border-teal-500/40 dark:border-teal-600/50 bg-white dark:bg-slate-900 shadow-md p-4 sm:p-8 flex flex-col justify-between"
                   [class.invisible]="!isFlipped()"
                 >
-                  <div class="space-y-4">
+                  <div class="space-y-3.5 min-w-0">
                     <div class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">
                       Válasz
                     </div>
-                    <p class="text-base sm:text-lg leading-relaxed text-slate-800 dark:text-slate-100">
+                    <p class="text-sm sm:text-lg leading-relaxed text-slate-800 dark:text-slate-100 break-words [overflow-wrap:anywhere]">
                       <app-rich-text [text]="card.answer" (latinSelect)="selectedLatinTerm.set($event)" />
                     </p>
 
                     @if (card.tip) {
                       <div
-                        class="rounded-xl border-l-4 border-amber-500 bg-amber-50/80 dark:bg-amber-950/40 p-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200"
+                        class="rounded-xl border-l-4 border-amber-500 bg-amber-50/80 dark:bg-amber-950/40 p-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200 break-words [overflow-wrap:anywhere]"
                         (click)="$event.stopPropagation()"
                       >
                         <app-rich-text [text]="card.tip" (latinSelect)="selectedLatinTerm.set($event)" />
@@ -290,12 +292,12 @@ function shuffle<T>(items: T[]): T[] {
                     }
 
                     @if (relatedLatinTerms(card).length > 0) {
-                      <div class="flex flex-wrap gap-1.5" (click)="$event.stopPropagation()">
+                      <div class="flex flex-wrap gap-1.5 min-w-0" (click)="$event.stopPropagation()">
                         @for (lt of relatedLatinTerms(card); track lt.id) {
                           <button
                             type="button"
                             (click)="selectedLatinTerm.set(lt)"
-                            class="rounded-full border border-teal-300 dark:border-teal-800 bg-teal-50 dark:bg-teal-950/60 px-2.5 py-1 text-xs font-medium italic text-teal-800 dark:text-teal-300"
+                            class="max-w-full rounded-full border border-teal-300 dark:border-teal-800 bg-teal-50 dark:bg-teal-950/60 px-2.5 py-1 text-xs font-medium italic text-teal-800 dark:text-teal-300 truncate"
                           >
                             {{ lt.latin }}
                           </button>
@@ -311,35 +313,35 @@ function shuffle<T>(items: T[]): T[] {
               <button
                 type="button"
                 (click)="toggleFlip()"
-                class="w-full rounded-2xl bg-sky-800 hover:bg-sky-900 text-white py-4 text-sm sm:text-base font-extrabold transition min-h-[52px]"
+                class="w-full rounded-2xl bg-sky-800 hover:bg-sky-900 text-white py-3.5 sm:py-4 text-sm sm:text-base font-extrabold transition min-h-[50px]"
               >
                 Válasz megmutatása
               </button>
             } @else {
-              <div class="grid grid-cols-3 gap-2.5 animate-pop">
+              <div class="grid grid-cols-3 gap-2 sm:gap-2.5 animate-pop">
                 <button
                   type="button"
                   (click)="rate('again')"
-                  class="flex flex-col items-center justify-center rounded-2xl bg-rose-600 hover:bg-rose-700 text-white py-3.5 transition min-h-[60px]"
+                  class="flex flex-col items-center justify-center rounded-2xl bg-rose-600 hover:bg-rose-700 text-white px-1.5 py-3 transition min-h-[58px]"
                 >
-                  <span class="text-sm font-extrabold">Újra</span>
-                  <span class="text-[11px] text-rose-100">{{ intervalPreview().again }}</span>
+                  <span class="text-xs sm:text-sm font-extrabold">Újra</span>
+                  <span class="text-[10px] sm:text-[11px] text-rose-100">{{ intervalPreview().again }}</span>
                 </button>
                 <button
                   type="button"
                   (click)="rate('hard')"
-                  class="flex flex-col items-center justify-center rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 py-3.5 transition min-h-[60px]"
+                  class="flex flex-col items-center justify-center rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 px-1.5 py-3 transition min-h-[58px]"
                 >
-                  <span class="text-sm font-extrabold">Bizonytalan</span>
-                  <span class="text-[11px] text-amber-950/80">{{ intervalPreview().hard }}</span>
+                  <span class="text-xs sm:text-sm font-extrabold">Bizonytalan</span>
+                  <span class="text-[10px] sm:text-[11px] text-amber-950/80">{{ intervalPreview().hard }}</span>
                 </button>
                 <button
                   type="button"
                   (click)="rate('good')"
-                  class="flex flex-col items-center justify-center rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white py-3.5 transition min-h-[60px]"
+                  class="flex flex-col items-center justify-center rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white px-1.5 py-3 transition min-h-[58px]"
                 >
-                  <span class="text-sm font-extrabold">Tudom</span>
-                  <span class="text-[11px] text-emerald-100">{{ intervalPreview().good }}</span>
+                  <span class="text-xs sm:text-sm font-extrabold">Tudom</span>
+                  <span class="text-[10px] sm:text-[11px] text-emerald-100">{{ intervalPreview().good }}</span>
                 </button>
               </div>
             }
@@ -432,8 +434,8 @@ function shuffle<T>(items: T[]): T[] {
               heightClass="h-1.5"
             />
 
-            <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 space-y-5">
-              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-snug">
+            <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-7 space-y-4 sm:space-y-5 min-w-0 overflow-hidden">
+              <h2 class="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white leading-snug break-words [overflow-wrap:anywhere]">
                 <app-rich-text [text]="q.question" (latinSelect)="selectedLatinTerm.set($event)" />
               </h2>
 
@@ -443,18 +445,18 @@ function shuffle<T>(items: T[]): T[] {
                     type="button"
                     [disabled]="quizAnswered()"
                     (click)="answerQuiz($index)"
-                    class="w-full text-left rounded-2xl border-2 px-4 py-3.5 text-sm sm:text-base font-medium transition flex items-start gap-3 min-h-[50px]"
+                    class="w-full text-left rounded-2xl border-2 px-3.5 sm:px-4 py-3 sm:py-3.5 text-sm sm:text-base font-medium transition flex items-start gap-2.5 sm:gap-3 min-h-[48px] min-w-0"
                     [class]="quizOptionClass($index, q)"
                   >
-                    <span class="font-bold text-xs mt-0.5">{{ ['A', 'B', 'C', 'D'][$index] }}.</span>
-                    <span class="flex-1">{{ opt }}</span>
+                    <span class="shrink-0 font-bold text-xs mt-0.5">{{ ['A', 'B', 'C', 'D'][$index] }}.</span>
+                    <span class="flex-1 min-w-0 break-words [overflow-wrap:anywhere]">{{ opt }}</span>
                   </button>
                 }
               </div>
 
               @if (quizAnswered()) {
                 <div
-                  class="animate-pop rounded-xl border-l-4 p-3.5 text-sm text-slate-700 dark:text-slate-200"
+                  class="animate-pop rounded-xl border-l-4 p-3.5 text-sm text-slate-700 dark:text-slate-200 break-words [overflow-wrap:anywhere]"
                   [class]="
                     quizSelectedIndex() === q.correctIndex
                       ? 'border-emerald-600 bg-emerald-50/80 dark:bg-emerald-950/40'

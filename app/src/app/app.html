@@ -119,25 +119,25 @@
   <div class="flex-1 flex flex-col min-w-0 lg:pl-[260px]">
     <!-- Mobile / Tablet Sticky Top Header (< lg) -->
     <header
-      class="lg:hidden sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-4 py-2.5"
+      class="lg:hidden sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-3 py-2"
     >
-      <a routerLink="/" class="flex items-center gap-2.5 min-w-0">
+      <a routerLink="/" class="flex items-center gap-2 min-w-0">
         <img
           src="icons/icon-96x96.png"
           alt="FitCoach Study – Sportedző Tanulóapp"
-          class="h-9 w-9 rounded-xl shadow-xs shrink-0"
+          class="h-8 w-8 rounded-lg shadow-xs shrink-0"
         />
         <div class="min-w-0 leading-tight">
           <div class="font-extrabold text-sm sm:text-base tracking-tight text-sky-900 dark:text-white truncate">
             FitCoach Study
           </div>
-          <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
+          <div class="text-[10px] sm:text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
             Sportedző Tanulóapp
           </div>
         </div>
       </a>
 
-      <div class="flex items-center gap-1.5">
+      <div class="flex items-center gap-1 shrink-0">
         @if (pwa.isOffline()) {
           <span
             class="inline-flex items-center gap-1 rounded-full bg-amber-100 dark:bg-amber-950/70 px-2 py-1 text-[11px] font-semibold text-amber-800 dark:text-amber-300"
@@ -149,7 +149,7 @@
         <a
           routerLink="/anatomia-3d"
           routerLinkActive="bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300"
-          class="inline-flex h-10 items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 px-2.5 text-xs font-extrabold text-sky-900 dark:text-teal-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+          class="inline-flex h-9 items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 px-2 text-xs font-extrabold text-sky-900 dark:text-teal-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
           aria-label="Anatomia 3D Testtérkép"
         >
           <app-icon name="bone" sizeClass="w-4 h-4" />
@@ -158,7 +158,7 @@
         <button
           type="button"
           (click)="searchOpen.set(true)"
-          class="flex h-11 w-11 items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+          class="flex h-9 w-9 items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
           aria-label="Keresés megnyitása"
         >
           <app-icon name="search" sizeClass="w-5 h-5" />
@@ -166,7 +166,7 @@
         <button
           type="button"
           (click)="theme.toggleTheme()"
-          class="flex h-11 w-11 items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+          class="flex h-9 w-9 items-center justify-center rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
           [attr.aria-label]="theme.isDark() ? 'Világos mód' : 'Sötét mód'"
         >
           <app-icon [name]="theme.isDark() ? 'sun' : 'moon'" sizeClass="w-5 h-5" />
@@ -175,7 +175,7 @@
     </header>
 
     <!-- Routed View -->
-    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 pb-24 lg:pb-10">
+    <main class="flex-1 w-full max-w-6xl mx-auto min-w-0 overflow-x-clip px-3.5 sm:px-6 lg:px-8 py-4 sm:py-7 pb-24 lg:pb-10">
       <router-outlet />
     </main>
   </div>
