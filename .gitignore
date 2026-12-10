@@ -1,0 +1,8 @@
+# Source course PDFs & local attachments (keep private/local, not pushed to GitHub)
+attachments/
+attachments.zip
+*.pdf
+
+# OS / Editor
+.DS_Store
+Thumbs.db
